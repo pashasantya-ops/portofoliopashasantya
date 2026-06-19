@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Pasha Santya Budi</title>
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Memberikan jarak saat di-scroll agar judul section tidak tertutup navbar */
+        html {
+            scroll-padding-top: 80px; 
+        }
+
+        body {
+            background-color: #0f172a; 
+            color: #f1f5f9;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #1e293b;
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            min-height: 70px;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+            transition: 0.3s;
+        }
+
+        /* Hamburger Menu Icon */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: #f1f5f9;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* --- HERO / COVER SECTION --- */
+        #hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* Jarak atas agar tidak tertutup navbar */
+            padding: 100px 1rem 2rem 1rem; 
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #38bdf8;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.2);
+            /* Memastikan gambar tetap bundar sempurna */
+            display: block;
+        }
+
+        #hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #0ea5e9;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+        }
+
+        /* --- SECTION LAYOUT --- */
+        section {
+            padding: 5rem 2rem 3rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            color: #fff;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 50px;
+            height: 4px;
+            background-color: #38bdf8;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* --- CARDS (About, Pendidikan, PKL) --- */
+        .card {
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border-left: 4px solid #38bdf8;
+        }
+
+        .card h3 {
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .card .subtitle {
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card ul {
+            margin-left: 1.2rem;
+            color: #cbd5e1;
+        }
+
+        .card ul li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* --- SKILLS --- */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .skills-box {
+            background: #1e293b;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .skills-box h3 {
+            margin-bottom: 1rem;
+            color: #38bdf8;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 0.5rem;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background-color: #334155;
+            color: #f1f5f9;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* --- PROJECTS --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: #1e293b;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card h3 {
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* --- CONTACT --- */
+        .contact-info {
+            text-align: center;
+            background: #1e293b;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0f172a;
+            color: #64748b;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* --- RESPONSIVE DESIGN (HP & TABLET) --- */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex; /* Memunculkan icon garis 3 */
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px; /* Persis di bawah navbar */
+                left: -100%; /* Sembunyikan ke kiri saat tidak aktif */
+                flex-direction: column;
+                background-color: #1e293b;
+                width: 100%;
+                text-align: center;
+                transition: left 0.3s ease;
+                padding: 1rem 0;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+                gap: 0;
+            }
+
+            .nav-links.active {
+                left: 0; /* Tampilkan menu saat di-klik */
+            }
+
+            .nav-links li {
+                margin: 1rem 0;
+            }
+
+            #hero h1 {
+                font-size: 2.2rem;
+            }
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Pasha Santya Budi</div>
+            <!-- Icon Menu Garis Tiga untuk HP -->
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <!-- Daftar Link -->
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero" class="nav-item">Home</a></li>
+                <li><a href="#about" class="nav-item">Tentang</a></li>
+                <li><a href="#education" class="nav-item">Pendidikan</a></li>
+                <li><a href="#experience" class="nav-item">Pengalaman</a></li>
+                <li><a href="#skills" class="nav-item">Skill</a></li>
+                <li><a href="#projects" class="nav-item">Project</a></li>
+                <li><a href="#certificates" class="nav-item">Sertifikat</a></li>
+                <li><a href="#contact" class="nav-item">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 1. COVER / HERO -->
+    <section id="hero">
+        <!-- Foto Profil Anda -->
+        <img src="Anden.png" alt="Pasha Santya Budi" class="profile-img">
+        <h1>Pasha Santya Budi</h1>
+        <p>Mahasiswa Sistem Informasi | Tech Enthusiast</p>
+        <a href="#about" class="btn">Pelajari Lebih Lanjut</a>
+    </section>
+
+    <!-- 2. TENTANG SAYA -->
+    <section id="about">
+        <h2 class="section-title">Tentang Saya</h2>
+        <div class="card" style="border-left: none;">
+            <p style="margin-bottom: 1rem; text-align: justify;">Saya adalah mahasiswa Sistem Informasi Universitas Pamulang yang memiliki latar belakang pendidikan SMA Jurusan IPA. Saya memiliki pengalaman Praktik Kerja Lapangan (PKL) sebagai Helper Mekanik pada divisi New Product Development (NPD) di PT. Yasunaga Indonesia.</p>
+            <p style="text-align: justify;">Saat ini saya sedang mengembangkan kemampuan di bidang teknologi informasi, khususnya database, analisis sistem, dan pengembangan aplikasi sederhana. Saya memiliki semangat belajar yang tinggi, mampu bekerja sama dalam tim, serta siap mengembangkan keterampilan baru untuk mendukung karier profesional di masa depan.</p>
+        </div>
+    </section>
+
+    <!-- 3. PENDIDIKAN -->
+    <section id="education">
+        <h2 class="section-title">Pendidikan</h2>
+        
+        <div class="card">
+            <h3>Universitas Pamulang</h3>
+            <div class="subtitle">S1 Sistem Informasi</div>
+            <ul>
+                <li>Mempelajari dasar pemrograman</li>
+                <li>Basis Data</li>
+                <li>Analisis Sistem</li>
+                <li>Teknologi Informasi</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>SMA Jurusan IPA</h3>
+            <div class="subtitle">Pendidikan Menengah</div>
+            <ul>
+                <li>Dasar-dasar Matematika dan Sains</li>
+                <li>Pemecahan masalah dan berpikir analitis</li>
+                <li>Praktikum Fisika, Kimia, dan Biologi</li>
+                <li>Pengolahan data dan penyusunan laporan ilmiah</li>
+                <li>Kemampuan bekerja secara individu maupun tim</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 4. PENGALAMAN PKL -->
+    <section id="experience">
+        <h2 class="section-title">Pengalaman PKL</h2>
+        <div class="card">
+            <h3>PT. Yasunaga Indonesia</h3>
+            <div class="subtitle">Posisi: Helper Mekanik – New Product Development (NPD)</div>
+            <ul>
+                <li>Membantu proses perawatan dan perbaikan mesin produksi.</li>
+                <li>Mendukung tim dalam pengembangan produk baru.</li>
+                <li>Melakukan observasi proses produksi furniture plastik.</li>
+                <li>Membantu pengecekan komponen mesin dan peralatan kerja.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 5. SKILL -->
+    <section id="skills">
+        <h2 class="section-title">Skill</h2>
+        <div class="skills-container">
+            <!-- Hard Skill -->
+            <div class="skills-box">
+                <h3>Hard Skill</h3>
+                <div class="tag-container">
+                    <span class="tag">Microsoft Word</span>
+                    <span class="tag">Microsoft PowerPoint</span>
+                    <span class="tag">Dasar Database</span>
+                    <span class="tag">Dasar Pemrograman</span>
+                    <span class="tag">Dasar Elektronika</span>
+                    <span class="tag">Troubleshooting Sederhana</span>
+                </div>
+            </div>
+            <!-- Soft Skill -->
+            <div class="skills-box">
+                <h3>Soft Skill</h3>
+                <div class="tag-container">
+                    <span class="tag">Kerja Sama Tim</span>
+                    <span class="tag">Komunikasi</span>
+                    <span class="tag">Disiplin</span>
+                    <span class="tag">Kemauan Belajar</span>
+                    <span class="tag">Adaptasi Lingkungan Kerja</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PROJECT KULIAH & PRIBADI -->
+    <section id="projects">
+        <h2 class="section-title">Project</h2>
+        <div class="project-grid">
+            
+            <div class="project-card">
+                <div>
+                    <h3>Desain Database Perpustakaan</h3>
+                    <p>Membuat ERD dan perancangan relasi antar tabel.</p>
+                </div>
+                <div class="tag-container"><span class="tag">Database</span></div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Website Profil Pribadi</h3>
+                    <p>Menampilkan biodata dan portofolio menggunakan struktur HTML dan CSS.</p>
+                </div>
+                <div class="tag-container"><span class="tag">HTML & CSS</span></div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Sistem Peminjaman Buku Sederhana</h3>
+                    <p>Merancang alur logika menggunakan Flowchart, Use Case Diagram, dan Database.</p>
+                </div>
+                <div class="tag-container"><span class="tag">System Analysis</span></div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Dashboard Penjualan Sederhana</h3>
+                    <p>Membuat grafik penjualan dan analisis data sederhana di Excel.</p>
+                </div>
+                <div class="tag-container"><span class="tag">Excel</span></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 7. SERTIFIKAT -->
+    <section id="certificates">
+        <h2 class="section-title">Sertifikat</h2>
+        <div class="card" style="text-align: center; border-left: none; border-top: 4px solid #38bdf8;">
+            <h3>Sertifikat PKL PT. Yasunaga Indonesia</h3>
+            <p style="color: #94a3b8; margin-top: 0.5rem;">Bukti kompetensi dan penyelesaian program kerja lapangan di divisi NPD.</p>
+        </div>
+    </section>
+
+    <!-- 8. KONTAK -->
+    <section id="contact">
+        <h2 class="section-title">Kontak</h2>
+        <div class="contact-info">
+            <p>Hubungi saya untuk kolaborasi atau informasi lebih lanjut:</p>
+            <p><strong>Email:</strong> pasha.santya@email.com</p>
+            <p><strong>LinkedIn:</strong> linkedin.com/in/pashasantyabudi</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Pasha Santya Budi. All rights reserved.</p>
+    </footer>
+
+    <!-- SCRIPT UNTUK MENU HAMBURGER DI HP -->
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        // Toggle menu saat icon hamburger diklik
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Menutup menu otomatis saat salah satu link diklik (khusus di HP)
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if(navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
